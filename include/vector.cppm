@@ -6,7 +6,7 @@ export namespace vektor {
 
     // * Restricts vektor_numeric to integer/floating type values while omitting boolean types
     template <typename T>
-    concept vektor_numeric = (std::integral<T> || std::floating_point<T>) && !std::same_as<T, bool>;
+    concept vektor_numeric = (std::integral<T> || std::floating_point<T>) && !std::same_as<std::remove_cv_t<T>, bool>;
 
     inline namespace naive {
 
