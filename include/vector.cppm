@@ -145,13 +145,58 @@ export namespace vektor {
                 return *this;
             }
 
-            constexpr friend Vector operator+(Vector lhs, const Vector& rhs) noexcept {
+            constexpr Vector& operator+=(const T& scalar) noexcept {
+                for (std::size_t index{0}; index < D; index++) {
+                    m_data[index] += scalar;
+                }
+                return *this;
+            }
+
+            constexpr Vector& operator-=(const T& scalar) noexcept {
+                for (std::size_t index{0}; index < D; index++) {
+                    m_data[index] -= scalar;
+                }
+                return *this;
+            }
+
+            constexpr Vector& operator*=(const T& scalar) noexcept {
+                for (std::size_t index{0}; index < D; index++) {
+                    m_data[index] *= scalar;
+                }
+                return *this;
+            }
+
+            constexpr Vector& operator/=(const T& scalar) noexcept {
+                for (std::size_t index{0}; index < D; index++) {
+                    m_data[index] /= scalar;
+                }
+                return *this;
+            }
+
+            [[nodiscard]] constexpr friend Vector operator+(Vector lhs, const Vector& rhs) noexcept {
                 return lhs += rhs;
             }
 
-            constexpr friend Vector operator-(Vector lhs, const Vector& rhs) noexcept {
+            [[nodiscard]] constexpr friend Vector operator-(Vector lhs, const Vector& rhs) noexcept {
                 return lhs -= rhs;
             }
+
+            [[nodiscard]] constexpr friend Vector operator+(Vector lhs, const T& scalar) noexcept {
+                return lhs += scalar;
+            }
+
+            [[nodiscard]] constexpr friend Vector operator-(Vector lhs, const T& scalar) noexcept {
+                return lhs -= scalar;
+            }
+
+            [[nodiscard]] constexpr friend Vector operator*(Vector lhs, const T& scalar) noexcept {
+                return lhs *= scalar;
+            }
+
+            [[nodiscard]] constexpr friend Vector operator/(Vector lhs, const T& scalar) noexcept {
+                return lhs /= scalar;
+            }
+
 
             /**
             * @brief Temporary utility function, will be omitted upon release
