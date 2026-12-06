@@ -65,46 +65,21 @@ export namespace vektor {
             }
 
             [[nodiscard]] constexpr std::size_t size() const noexcept {
-                return m_data.std::size_t();
+                return m_data.size();
             }
 
             [[nodiscard]] constexpr bool operator==(const Vector& rhs) const noexcept = default;
 
-            [[nodiscard]] constexpr bool operator==(const std::initializer_list<T> rhs) const noexcept {
-                if (D != rhs.size()) [[unlikely]] {
-                    return false;
-                }
-
-                std::size_t i = 0;
-
-                for (const auto& e : rhs) {
-                    if ((*this)[i] != e) {
-                        return false;
-                    } 
-                    i++;
-                }
-
-                return true;
-            }
-
             constexpr Vector() = default;
 
             /**
-            * @brief Constructs a vector from an initializer list
+            * @brief Constructs a vector from an variadic pack
             * Remaining elements are value initialized if fewer than D dimensions are provided
             * @param elements Vector elements
-            * @throws std::invalid_argument if more than D elements are provided
             **/
-            constexpr Vector(const std::initializer_list<T> elements) {
-                if (elements.std::size_t() > D) [[unlikely]] {
-                    throw std::invalid_argument("Parameters exceed provided dimensions");
-                }
-
-                for (std::size_t index{0}; const auto& element : elements) {
-                    m_data[index] = element;
-                    index++;
-                }
-            }
+            template <typename... Args>
+            requires (sizeof...(Args) > 0 && sizeof...(Args) <= D) && (std::convertible_to<Args, T> && ...)
+            constexpr Vector(Args... args) noexcept : m_data{static_cast<T>(args)...} {}
 
             constexpr auto begin() noexcept {
                 return m_data.begin();
